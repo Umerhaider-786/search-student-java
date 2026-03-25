@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Student</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h2>Edit Student</h2>
+<a th:href="@{/}">← Back to Student List</a>
+
+<form th:action="@{'/edit/' + ${student.number}}" th:object="${student}" method="post">
+    <div>
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" />
+        <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:#b00020"></div>
+    </div>
+
+    <div>
+        <label>Program Name:</label>
+        <input type="text" th:field="*{programName}" />
+        <div th:if="${#fields.hasErrors('programName')}" th:errors="*{programName}" style="color:#b00020"></div>
+    </div>
+
+    <div>
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" />
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color:#b00020"></div>
+    </div>
+
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>

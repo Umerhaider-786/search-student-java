@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Student</title>
+    <meta charset="UTF-8" />
+    <style>
+      body { font-family: Arial, sans-serif; margin: 20px; }
+      .error { color: #b00020; font-size: 0.9em; margin-top:4px; }
+      .form-row { margin-bottom:10px; }
+      label { display:block; font-weight:600; margin-bottom:4px; }
+      input[type="text"], input[type="email"] { padding:8px; width:300px; }
+    </style>
+</head>
+<body>
+<h2>Add New Student</h2>
+<a th:href="@{/}">← Back to Student List</a>
+<form th:action="@{/add}" th:object="${student}" method="post">
+    <div class="form-row">
+        <label>Name:</label>
+        <input type="text" th:field="*{name}" />
+        <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+    </div>
+
+    <div class="form-row">
+        <label>Program Name:</label>
+        <input type="text" th:field="*{programName}" />
+        <div class="error" th:if="${#fields.hasErrors('programName')}" th:errors="*{programName}"></div>
+    </div>
+
+    <div class="form-row">
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" />
+        <div class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>
+</body>
+</html>

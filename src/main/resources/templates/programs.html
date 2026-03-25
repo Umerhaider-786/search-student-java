@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Unique Programs</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h2>Unique Programs ( <span th:text="${totalPrograms}">0</span> )</h2>
+<a th:href="@{/}">← Back to Student List</a>
+<ul>
+    <li th:each="p : ${programs}" th:text="${p}">Program</li>
+</ul>
+</body>
+</html>

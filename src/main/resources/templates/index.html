@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Students</title>
+    <meta charset="UTF-8" />
+    <style>
+      /* minimal CSS as per assignment (you can move to style.css) */
+      body { font-family: Arial, sans-serif; margin: 20px; }
+      table { border-collapse: collapse; width: 100%; }
+      th, td { border: 1px solid #ddd; padding: 8px; }
+      th { background: #f4f4f4; }
+      .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+      .actions a { margin-right:8px; }
+    </style>
+</head>
+<body>
+<h2>Student List</h2>
+
+<div class="top">
+  <div>
+    <form method="get" action="/" th:action="@{/}">
+      <label for="program">Filter by Program:</label>
+      <select name="program" id="program">
+          <option value="" th:selected="${currentFilter == ''}">-- All --</option>
+          <option th:each="p : ${distinctPrograms}" th:value="${p}" th:text="${p}"
+                  th:selected="${p == currentFilter}">Program</option>
+      </select>
+      <button type="submit">Search</button>
+      <a th:href="@{/}" style="margin-left:6px">Reset</a>
+    </form>
+  </div>
+
+  <div>
+    <a th:href="@{/add}">Add Student</a> |
+    <a th:href="@{/programs}">Unique Programs (<span th:text="${totalPrograms}">0</span>)</a>
+  </div>
+</div>
+
+<table>
+    <tr>
+        <th>Number</th>
+        <th>Name</th>
+        <th>Program</th>
+        <th>Email</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.number}">1</td>
+        <td th:text="${student.name}">Name</td>
+        <td th:text="${student.programName}">Program</td>
+        <td th:text="${student.email}">Email</td>
+        <td class="actions">
+            <a th:href="@{'/edit/' + ${student.number}}">Edit</a>
+            <a th:href="@{'/delete/' + ${student.number}}" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(students)}">
+        <td colspan="5" style="text-align:center">No students found.</td>
+    </tr>
+</table>
+</body>
+</html>
